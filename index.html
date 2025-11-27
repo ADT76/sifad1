@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIFAD 2026 | Salon International Femme Afrodescendante</title>
+    <meta name="description" content="SIFAD 2026 - Héritage, Influence et Élévation - 18 Avril 2026, Beffroi de Montrouge, Paris">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/image/Logo Sifad-1.png">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Styles spécifiques pour la page d'accueil avec nav */
+        .hero-simple {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-simple__bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('/placeholder.svg?height=1080&width=1920');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .hero-simple__overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+        }
+        
+        .hero-simple__decorations {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .decoration-simple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .decoration-simple-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .decoration-simple-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .decoration-simple-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .decoration-simple-4 {
+            width: 80px;
+            height: 80px;
+            top: 30%;
+            right: 30%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .hero-simple__content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero-simple__logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 2rem;
+            display: block;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-simple__title {
+            font-family: var(--font-rubik);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 1px 1px 3px rgba(0, 0, 0, 0.9);
+            letter-spacing: 2px;
+            animation: titleSlide 1s ease-out;
+            color: #ffffff;
+        }
+        
+        @keyframes titleSlide {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-simple__subtitle {
+            font-family: var(--font-inter);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            opacity: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 1px 1px 2px rgba(0, 0, 0, 0.9);
+            animation: subtitleSlide 1s ease-out 0.3s both;
+            color: #ffffff;
+        }
+        
+        @keyframes subtitleSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 0.95; transform: translateY(0); }
+        }
+        
+        .hero-simple__info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: infoSlide 1s ease-out 0.6s both;
+        }
+        
+        @keyframes infoSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-simple__info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero-simple__info-item i {
+            font-size: 1.2rem;
+            color: var(--sifad-gold);
+            filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.8));
+        }
+        
+        .hero-simple__buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: buttonsSlide 1s ease-out 0.9s both;
+        }
+        
+        @keyframes buttonsSlide {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+        
+        .btn-hero--ateliers {
+            background: linear-gradient(135deg, var(--sifad-gold), #f4d03f);
+            color: var(--sifad-brown);
+            border: 2px solid var(--sifad-gold);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-hero--ateliers:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #f4d03f, var(--sifad-gold));
+        }
+        
+        .btn-hero--exposants {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-hero--exposants:hover {
+            transform: translateY(-3px);
+            background: white;
+            color: var(--sifad-brown);
+            box-shadow: 0 12px 35px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-hero i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-hero:hover i {
+            transform: scale(1.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-simple__info {
+                gap: 1rem;
+            }
+            
+            .hero-simple__info-item {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+            
+            .hero-simple__buttons {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-hero {
+                min-width: 250px;
+                padding: 1rem 2rem;
+            }
+            
+            .decoration-simple-1,
+            .decoration-simple-2 {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-simple__content {
+                padding: 1rem;
+            }
+            
+            .hero-simple__logo {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-simple__info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+   
+
+ <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <!-- Filtre sombre ajouté -->
+        <div style="position: absolute; inset: 0; background-color: rgba(0,0,0,0.5); pointer-events: none;"></div>
+        <div class="hero__bg"></div>
+        <div class="hero__decorations">
+            <div class="decoration decoration-1"></div>
+            <div class="decoration decoration-2"></div>
+            <div class="decoration decoration-3"></div>
+        </div>
+        
+        <!-- Contenu principal -->
+        <div class="hero-simple__content">
+            <!-- Logo (sans animation) -->
+            <img src="assets/image/Logo Sifad-1.png" alt="SIFAD Logo" class="hero-simple__logo">
+            
+            
+            
+            <!-- Sous-titre -->
+            <p class="hero-simple__subtitle">Héritage, Influence et Élévation</p>
+            
+            <!-- Informations événement -->
+            <div class="hero-simple__info">
+                <div class="hero-simple__info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>18 Avril 2026</span>
+                </div>
+                <div class="hero-simple__info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Beffroi de Montrouge, Paris</span>
+                </div>
+            </div>
+            
+            <!-- Boutons principaux -->
+            <div class="hero-simple__buttons">
+                <a href="page/Ateliers.html#acceuil" class="btn-hero btn-hero--ateliers">
+                    <i class="fas fa-users"></i>
+                    <span>Découvrir les Ateliers</span>
+                </a>
+                
+                <a href="page/exposant.html#acceuil" class="btn-hero btn-hero--exposants">
+                    <i class="fas fa-store"></i>
+                    <span>Devenir Exposant</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        // Effet de parallaxe léger sur les décorations
+        document.addEventListener('mousemove', function(e) {
+            const decorations = document.querySelectorAll('.decoration-simple');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            decorations.forEach((decoration, index) => {
+                const speed = (index + 1) * 0.5;
+                const xPos = (x - 0.5) * speed * 20;
+                const yPos = (y - 0.5) * speed * 20;
+                
+                decoration.style.transform = `translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+        
+        // Animation d'entrée séquentielle
+        window.addEventListener('load', function() {
+            const elements = [
+                '.hero-simple__logo',
+                '.hero-simple__title',
+                '.hero-simple__subtitle',
+                '.hero-simple__info',
+                '.hero-simple__buttons'
+            ];
+            
+            elements.forEach((selector, index) => {
+                const element = document.querySelector(selector);
+                if (element) {
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, index * 200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
